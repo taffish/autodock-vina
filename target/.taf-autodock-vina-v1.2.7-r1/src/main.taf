@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/autodock-vina:1.2.7-r1>
+vina ::*ARGV*::
