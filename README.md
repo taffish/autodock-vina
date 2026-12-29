@@ -1,34 +1,33 @@
-# taf-autodock-vina
+# AutoDock Vina
 
-TAFFISH wrapper for [AutoDock Vina](https://github.com/ccsb-scripps/AutoDock-Vina),
-a molecular docking engine for predicting protein-ligand binding modes and
-affinities.
+AutoDock Vina predicts how ligands bind to proteins and estimates their binding affinities.
 
-This repository packages AutoDock Vina as a TAFFISH tool app. It exposes
-upstream `vina` through a versioned TAFFISH command while keeping `vina_split`
-and common Python preparation utilities inside the same portable container
-image.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `autodock-vina` · `1.2.7-r1` · [Upstream](https://github.com/ccsb-scripps/AutoDock-Vina) · [TAFFISH Hub](https://taffish.github.io/en/apps/autodock-vina/1.2.7-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install autodock-vina
-```
-
-Install the exact release:
-
-```sh
 taf install autodock-vina 1.2.7-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+The example assumes local `receptor.pdbqt` and `ligand.pdbqt` files and the search box shown below. Use a fresh `poses.pdbqt` path.
 
 ```sh
-taf install --from .
+taf-autodock-vina-v1.2.7-r1 -- --receptor receptor.pdbqt --ligand ligand.pdbqt  --center_x 0 --center_y 0 --center_z 0  --size_x 20 --size_y 20 --size_z 20  --out poses.pdbqt
 ```
+
+Check `poses.pdbqt` in the working directory for the reported poses.
 
 ## Usage
 
@@ -69,7 +68,62 @@ taf-autodock-vina mk_prepare_receptor.py -h
 taf-autodock-vina mk_export.py -h
 ```
 
-## Package
+### TAFFISH help
+
+```sh
+taf-autodock-vina-v1.2.7-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/autodock-vina/1.2.7-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+Receptor and ligand files are usually in PDBQT format. The examples also save poses as PDBQT. Keep all paths in the working directory or on a mounted volume.
+
+## Technical Details
+
+Release: [v1.2.7-r1](https://github.com/taffish/autodock-vina/tree/v1.2.7-r1) · [Package manifest](https://github.com/taffish/autodock-vina/blob/9e538ee4f34957d08241604824687e4b74e2d4c6/taffish.toml) · Image: `ghcr.io/taffish/autodock-vina:1.2.7-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [AutoDock Vina](https://github.com/ccsb-scripps/AutoDock-Vina),
+a molecular docking engine for predicting protein-ligand binding modes and
+affinities.
+
+This repository packages AutoDock Vina as a TAFFISH tool app. It exposes
+upstream `vina` through a versioned TAFFISH command while keeping `vina_split`
+and common Python preparation utilities inside the same portable container
+image.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install autodock-vina
+```
+
+Install the exact release:
+
+```sh
+taf install autodock-vina 1.2.7-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: autodock-vina
@@ -79,7 +133,10 @@ kind: tool
 image: ghcr.io/taffish/autodock-vina:1.2.7-r1
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile` and downloads the official
 upstream AutoDock Vina release binaries for each target architecture:
@@ -121,14 +178,10 @@ mk_export.py -h
 python -c "import vina, rdkit, meeko, gemmi, prody"
 ```
 
-## Upstream
+</details>
 
-- Project: AutoDock Vina
-- Source: <https://github.com/ccsb-scripps/AutoDock-Vina>
-- Documentation: <https://autodock-vina.readthedocs.io>
-- Release page: <https://github.com/ccsb-scripps/AutoDock-Vina/releases>
-
-## Maintainer Notes
+<details>
+<summary>Maintainer Notes</summary>
 
 Useful checks before publishing:
 
@@ -140,6 +193,25 @@ taf publish --release --dry-run
 docker build --check -f docker/Dockerfile .
 ```
 
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+### Upstream
+
+- Project: AutoDock Vina
+- Source: <https://github.com/ccsb-scripps/AutoDock-Vina>
+- Documentation: <https://autodock-vina.readthedocs.io>
+- Release page: <https://github.com/ccsb-scripps/AutoDock-Vina/releases>
+
+### Packaging and third-party terms
+
 The repository wrapper files are licensed under Apache-2.0. AutoDock Vina and
 the Python packages installed in the container are distributed under their own
 upstream licenses.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
