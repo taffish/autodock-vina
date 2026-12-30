@@ -8,6 +8,14 @@ AutoDock Vina predicts how ligands bind to proteins and estimates their binding 
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**AutoDock Vina 1.2.7** defaults to `vina`. Select another executable by name after the launcher.
+
+- **Files** — `vina_split` splits a multi-model output.
+- **Meeko scripts** — `mk_prepare_ligand.py`, `mk_prepare_receptor.py` and `mk_export.py` are separate programs.
+- **Scripting** — `python` runs **Python 3.10.20** with the `vina` module.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
