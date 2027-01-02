@@ -2,9 +2,14 @@
 
 AutoDock Vina predicts how ligands bind to proteins and estimates their binding affinities.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+AutoDock Vina is developed by the [AutoDock Vina project](https://github.com/ccsb-scripps/AutoDock-Vina). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `autodock-vina` · `1.2.7-r1` · [Upstream](https://github.com/ccsb-scripps/AutoDock-Vina) · [TAFFISH Hub](https://taffish.github.io/en/apps/autodock-vina/1.2.7-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `autodock-vina` · `1.2.7-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/autodock-vina/1.2.7-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/autodock-vina) and [GHCR](https://github.com/taffish/autodock-vina/pkgs/container/autodock-vina).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
