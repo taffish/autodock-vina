@@ -8,7 +8,7 @@ AutoDock Vina is developed by the [AutoDock Vina project](https://github.com/ccs
 
 **TAFFISH Tool** · `autodock-vina` · `1.2.7-r1`
 
-📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/autodock-vina/1.2.7-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/autodock-vina/1.2.7-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/autodock-vina) and [GHCR](https://github.com/taffish/autodock-vina/pkgs/container/autodock-vina).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
